@@ -1,0 +1,45 @@
+﻿@model List<Compra>
+
+<h1>Mis Pedidos</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <h2>Sin Pedidos</h2>
+}
+else
+{
+    var pedidosAgrupados = Model.GroupBy(c => c.IdCompra);
+
+    @foreach (var pedido in pedidosAgrupados)
+    {
+        var totalPedido = pedido.Sum(c => c.Cantidad * c.Precio);
+
+        <div style="margin-bottom: 30px; border: 1px solid #ccc; padding: 15px;">
+            <h3>Pedido #@pedido.Key <span style="float:right;">Total: @totalPedido €</span></h3>
+
+            <table border="1" style="width: 100%; text-align: left;">
+                <thead>
+                    <tr>
+                        <th>Id Cubo</th>
+                        <th>Cantidad</th>
+                        <th>Precio Unitario</th>
+                        <th>Subtotal Fila</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (Compra c in pedido)
+                    {
+                        <tr>
+                            <td>@c.IdCubo</td>
+                            <td>@c.Cantidad</td>
+                            <td>@c.Precio</td>
+                            <td>@(c.Cantidad* c.Precio)</td>
+                            <td>@c.Fecha.ToShortDateString()</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}
