@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using TiendaCubosV2.Data;
 using TiendaCubosV2.Helper;
@@ -15,6 +16,15 @@ builder.Services.AddTransient<RepositoryCubos>();
 string connectionString = builder.Configuration.GetConnectionString("SqlCubos");
 builder.Services.AddDbContext<CubosContext>
     (options=> options.UseSqlServer(connectionString));
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme =
+    CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultSignInScheme =
+    CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme =
+    CookieAuthenticationDefaults.AuthenticationScheme;
+}).AddCookie();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
